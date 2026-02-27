@@ -2,6 +2,8 @@ package com.github.streams.practice.a_easy_problems.numbers;
 
 import com.github.streams.practice.a_easy_problems.numbers.data.DummyData;
 import java.util.List;
+import java.util.stream.Collectors;
+import java.util.HashSet;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -17,10 +19,9 @@ import org.junit.jupiter.api.Test;
 class E_RemoveDuplicates {
 
   @Test
-  @Disabled
   void testRemoveDuplicationFromListTest() {
     final var input = DummyData.fakeListOfLongNumbers();
-    var yourSolution = List.<Long>of();
+    var yourSolution = input.stream().distinct().toList();
     var mySolution = EasyNumbersProblemSolution.getUniqueNumberFromList(input);
 
     Assertions.assertEquals(mySolution, yourSolution);

@@ -1,6 +1,8 @@
 package com.github.streams.practice.a_easy_problems.numbers;
 
 import java.util.List;
+import java.util.stream.Collectors;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -12,7 +14,6 @@ import org.junit.jupiter.api.Test;
  */
 class C_UniqueEmailAddresses {
   @Test
-  @Disabled
   void uniqueEmailAddresses() {
     final var input =
         List.of(
@@ -24,7 +25,7 @@ class C_UniqueEmailAddresses {
             );
 
     final var mySolution = EasyNumbersProblemSolution.uniqueEmailAddresses(input);
-    final var yourSolution = List.of();
+    final var yourSolution = input.stream().distinct().collect(Collectors.toList());
 
     Assertions.assertEquals(mySolution, yourSolution);
   }
